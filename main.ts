@@ -1,0 +1,11 @@
+﻿const fs = require('node:fs');
+const path = require('node:path');
+const inputDir = process.env.MAKEFUN_INPUT_DIR || '/input';
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const inputName = fs.readdirSync(inputDir).find(n => n.endsWith('.in'));
+const raw = fs.readFileSync(path.join(inputDir, inputName), 'utf8');
+const counts = new Map();
+for (const line of raw.split('\n')) if (line.length) counts.set(line, (counts.get(line) || 0) + 1);
+const top = [...counts].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).slice(0, 10);
+fs.mkdirSync(outputDir, { recursive: true });
+fs.writeFileSync(path.join(outputDir, inputName.slice(0, -3) + '.out'), top.map(([key, count]) => `${key} ${count}`).join('\n'));

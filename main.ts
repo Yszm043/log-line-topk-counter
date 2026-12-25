@@ -1,8 +1,9 @@
-﻿const fs = require('node:fs');
+const fs = require('node:fs');
 const path = require('node:path');
 const inputDir = process.env.MAKEFUN_INPUT_DIR || '/input';
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 const inputName = fs.readdirSync(inputDir).find(n => n.endsWith('.in'));
+if (!inputName) throw new Error('No .in file in ' + inputDir);
 const raw = fs.readFileSync(path.join(inputDir, inputName), 'utf8');
 const counts = new Map();
 for (const line of raw.split('\n')) if (line.length) counts.set(line, (counts.get(line) || 0) + 1);
